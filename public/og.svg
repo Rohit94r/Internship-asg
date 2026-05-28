@@ -1,0 +1,16 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F6F4EE"/>
+  <path d="M0 140H1200M0 280H1200M0 420H1200M0 560H1200M160 0V630M320 0V630M480 0V630M640 0V630M800 0V630M960 0V630" stroke="#E4E0D7"/>
+  <circle cx="930" cy="180" r="170" fill="#7B61FF" fill-opacity=".11"/>
+  <circle cx="260" cy="460" r="200" fill="#0F8B8D" fill-opacity=".10"/>
+  <rect x="115" y="95" width="970" height="440" rx="36" fill="#FEFCF7" fill-opacity=".8" stroke="#E4E0D7"/>
+  <text x="150" y="210" fill="#132F5C" font-family="Georgia, serif" font-size="76" font-weight="500">ExplainMyCode AI</text>
+  <text x="154" y="282" fill="#0F8B8D" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4">YOUR AI CODE ARCHITECT</text>
+  <text x="154" y="350" fill="#526174" font-family="Inter, Arial, sans-serif" font-size="30">Architecture intelligence and repository validation</text>
+  <rect x="154" y="406" width="250" height="64" rx="32" fill="#132F5C"/>
+  <text x="201" y="447" fill="#FEFCF7" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">Start analysis</text>
+  <path d="M720 382C790 292 864 342 928 246" stroke="#0F8B8D" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="720" cy="382" r="22" fill="#132F5C"/>
+  <circle cx="812" cy="322" r="22" fill="#7B61FF"/>
+  <circle cx="928" cy="246" r="22" fill="#0F8B8D"/>
+</svg>
