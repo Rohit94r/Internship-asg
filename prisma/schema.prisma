@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RepositorySource {
+  GITHUB
+  ZIP
+  DEMO
+}
+
+enum AnalysisStatus {
+  QUEUED
+  RUNNING
+  COMPLETE
+  FAILED
+}
+
+enum ReportType {
+  ARCHITECTURE
+  SECURITY
+  TECH_DEBT
+  README
+  SEO
+  PERFORMANCE
+}
+
+model User {
+  id             String       @id @default(cuid())
+  clerkId        String?      @unique
+  email          String       @unique
+  name           String?
+  avatarUrl      String?
+  repositories   Repository[]
+  chats          RepoChat[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@map("users")
+}
+
+model Repository {
+  id          String       @id @default(cuid())
+  userId      String?
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name        String
+  source      RepositorySource @default(DEMO)
+  gitUrl      String?
+  zipKey      String?
+  language    String?
+  framework   String?
+  fileCount   Int          @default(0)
+  sizeBytes   BigInt       @default(0)
+  analyses    Analysis[]
+  files       RepoFile[]
+  reports     AiReport[]
+  chats       RepoChat[]
+  scores      ArchitectureScore[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId])
+  @@map("repositories")
+}
+
+model Analysis {
+  id             String       @id @default(cuid())
+  repositoryId   String
+  repository     Repository   @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  status         AnalysisStatus @default(QUEUED)
+  summary        String?
+  productionScore Int         @default(0)
+  securityScore   Int         @default(0)
+  scalabilityScore Int        @default(0)
+  aiQualityScore  Int         @default(0)
+  issuesJson      Json        @default("[]")
+  graphJson       Json        @default("{}")
+  startedAt       DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([repositoryId, status])
+  @@map("analyses")
+}
+
+model RepoFile {
+  id            String      @id @default(cuid())
+  repositoryId  String
+  repository    Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  path          String
+  extension     String?
+  language      String?
+  sizeBytes     Int         @default(0)
+  lines         Int         @default(0)
+  importsJson   Json        @default("[]")
+  riskFlagsJson Json        @default("[]")
+  createdAt     DateTime    @default(now())
+
+  @@unique([repositoryId, path])
+  @@index([repositoryId, extension])
+  @@map("repo_files")
+}
+
+model AiReport {
+  id            String      @id @default(cuid())
+  repositoryId  String
+  repository    Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  type          ReportType
+  title         String
+  bodyMarkdown  String
+  model         String?
+  tokensUsed    Int?
+  createdAt     DateTime    @default(now())
+
+  @@index([repositoryId, type])
+  @@map("ai_reports")
+}
+
+model RepoChat {
+  id            String      @id @default(cuid())
+  repositoryId  String
+  repository    Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  question      String
+  answer        String
+  contextJson   Json        @default("{}")
+  createdAt     DateTime    @default(now())
+
+  @@index([repositoryId, createdAt])
+  @@map("repo_chats")
+}
+
+model ArchitectureScore {
+  id             String      @id @default(cuid())
+  repositoryId   String
+  repository     Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  category       String
+  score          Int
+  maxScore       Int         @default(100)
+  rationale      String
+  recommendations Json       @default("[]")
+  createdAt      DateTime    @default(now())
+
+  @@index([repositoryId, category])
+  @@map("architecture_scores")
+}
